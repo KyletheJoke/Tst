@@ -22,14 +22,14 @@ def validate(rows):
         seen.add(ident)
         if row.get("dataset_type") != "synthetic test data":
             fail("Missing synthetic provenance")
-        consent = row.get("q1_simulated_consent", "")
-        if consent == "SIMULATED: No, I do not agree":
+        consent = row.get("q1_consent", "")
+        if consent == "No, I do not agree":
             stats["nonconsent"] += 1
             if any(row.get(k) for k in ("q2_language", "q3_proficiency", "q4_writing_sample", "q5_used_detector", "q6_trust", "q7_equal_accuracy")):
                 fail("Nonconsent branch contains answers")
             continue
-        if consent != "SIMULATED: Yes, I agree":
-            fail("Invalid simulated consent")
+        if consent != "Yes, I agree":
+            fail("Invalid consent answer in synthetic fixture")
             continue
         stats["consent"] += 1
         lang = row.get("q2_language")
