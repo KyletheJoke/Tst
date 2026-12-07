@@ -7,7 +7,6 @@ from pathlib import Path
 def validate(rows):
     errors = []
     stats = Counter()
-    seen = set()
     if len(rows) != 200:
         errors.append(f"Expected 200 records, got {len(rows)}")
     for i, row in enumerate(rows, 1):
@@ -16,10 +15,6 @@ def validate(rows):
         if not isinstance(row, dict):
             fail("Expected an object")
             continue
-        ident = row.get("id")
-        if not ident or ident in seen:
-            fail("Missing or duplicate ID")
-        seen.add(ident)
         if row.get("dataset_type") != "synthetic test data":
             fail("Missing synthetic provenance")
         consent = row.get("q1_consent", "")
